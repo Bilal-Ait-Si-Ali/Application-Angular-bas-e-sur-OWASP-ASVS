@@ -1,0 +1,38 @@
+{
+  "version": "ASVS 4.0.x (exemple minimal)",
+  "source": "https://github.com/shenril/owasp-asvs-checklist (à convertir en JSON complet)",
+  "generatedAt": "2026-03-04",
+  "requirements": [
+    {
+      "id": "V1.1.1",
+      "levels": [1, 2, 3],
+      "section": "V1 - Architecture, Design and Threat Modeling",
+      "requirement": "Vérifier que le modèle de menaces a été réalisé et mis à jour."
+    },
+    {
+      "id": "V2.1.1",
+      "levels": [1, 2, 3],
+      "section": "V2 - Authentication",
+      "requirement": "Vérifier que les identifiants sont uniques et ne sont pas ambigus."
+    },
+    {
+      "id": "V3.2.1",
+      "levels": [2, 3],
+      "section": "V3 - Session Management",
+      "requirement": "Vérifier que les identifiants de session sont suffisamment aléatoires et protégés."
+    },
+    {
+      "id": "V4.2.1",
+      "levels": [1, 2, 3],
+      "section": "V4 - Access Control",
+      "requirement": "Vérifier que les contrôles d’accès sont systématiques côté serveur."
+    },
+    {
+      "id": "V5.1.1",
+      "levels": [1, 2, 3],
+      "section": "V5 - Validation, Sanitization and Encoding",
+      "requirement": "Vérifier que les entrées sont validées côté serveur selon des listes blanches."
+    }
+  ]
+}
+

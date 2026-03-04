@@ -1,0 +1,156 @@
+<section class="page">
+  <div class="layout">
+    <div class="left">
+      <div class="header">
+        <div>
+          <h1>Checklist OWASP ASVS</h1>
+          <p class="muted">
+            Sélectionne les mesures déjà implémentées. Le score et le JSON des mesures manquantes se mettent à jour
+            automatiquement.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Score</div>
+            <div class="stat__value">{{ totals().score }}%</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Sélectionnées</div>
+            <div class="stat__value">{{ totals().selectedVisible }}/{{ totals().totalVisible }}</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Manquantes</div>
+            <div class="stat__value">{{ totals().missingVisible }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="levels">
+          <button type="button" class="chip" [class.is-on]="levels().has(1)" (click)="toggleLevel(1)">L1</button>
+          <button type="button" class="chip" [class.is-on]="levels().has(2)" (click)="toggleLevel(2)">L2</button>
+          <button type="button" class="chip" [class.is-on]="levels().has(3)" (click)="toggleLevel(3)">L3</button>
+        </div>
+
+        <label class="search">
+          <span class="muted">Recherche</span>
+          <input
+            type="search"
+            [value]="query()"
+            (input)="query.set(($any($event.target).value ?? '').toString())"
+            placeholder="Ex: V1.1.1, session, access control…"
+          />
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn" (click)="selectAllVisible()">Tout cocher (visible)</button>
+          <button type="button" class="btn btn--danger" (click)="clearAll()">Tout décocher</button>
+        </div>
+      </div>
+
+      @if (loadError()) {
+        <div class="callout callout--danger">
+          <div class="callout__title">Erreur de chargement</div>
+          <div class="callout__body">{{ loadError() }}</div>
+        </div>
+      } @else if (requirements() === null) {
+        <div class="callout">
+          <div class="callout__title">Chargement…</div>
+          <div class="callout__body">Lecture de <code>/asvs-checklist.json</code>.</div>
+        </div>
+      } @else if (filtered().length === 0) {
+        <div class="callout">
+          <div class="callout__title">Aucun résultat</div>
+          <div class="callout__body">Essaie de modifier la recherche ou les niveaux sélectionnés.</div>
+        </div>
+      } @else {
+        <div class="checklist">
+          @for (g of groups(); track g.section) {
+            <div class="section">
+              <div class="section__title">{{ g.section }}</div>
+              <div class="items">
+                @for (r of g.items; track r.id) {
+                  <label class="item">
+                    <input type="checkbox" [checked]="selected().has(r.id)" (change)="toggleRequirement(r.id)" />
+                    <span class="badges">
+                      @for (lvl of r.levels; track lvl) {
+                        <span class="badge">L{{ lvl }}</span>
+                      }
+                    </span>
+                    <span class="id">{{ r.id }}</span>
+                    <span class="req">{{ r.requirement }}</span>
+                  </label>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <aside class="right">
+      <div class="panel">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Mesures manquantes (JSON)</div>
+            <div class="muted small">{{ missingMeasures().length }} exigence(s)</div>
+          </div>
+          <button type="button" class="btn" (click)="copyMissingJson()">Copier</button>
+        </div>
+
+        <textarea class="textarea" readonly [value]="missingMeasuresJson()"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header">
+          <div>
+            <div class="panel__title">Recommandations IA</div>
+            <div class="muted small">
+              Envoie <code>missingMeasures</code> en POST à ton endpoint (ou proxy) et affiche la réponse.
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="muted">URL API</span>
+          <input
+            type="url"
+            [value]="apiUrl()"
+            (input)="apiUrl.set(($any($event.target).value ?? '').toString())"
+            placeholder="https://…"
+          />
+        </label>
+
+        <label class="field">
+          <span class="muted">Clé API (optionnel)</span>
+          <input
+            type="password"
+            [value]="apiKey()"
+            (input)="apiKey.set(($any($event.target).value ?? '').toString())"
+            placeholder="Bearer …"
+          />
+        </label>
+
+        <button type="button" class="btn btn--accent" [disabled]="isSending()" (click)="sendToAi()">
+          @if (isSending()) { Envoi… } @else { Envoyer à l'IA }
+        </button>
+
+        @if (sendError()) {
+          <div class="callout callout--danger">
+            <div class="callout__title">Erreur</div>
+            <div class="callout__body">{{ sendError() }}</div>
+          </div>
+        }
+
+        @if (recommendations()) {
+          <div class="callout">
+            <div class="callout__title">Résultat</div>
+            <pre class="pre">{{ recommendations() }}</pre>
+          </div>
+        }
+      </div>
+    </aside>
+  </div>
+</section>
+

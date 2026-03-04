@@ -1,0 +1,51 @@
+/* Styles globaux volontairement simples (sans framework UI). */
+
+:root {
+  color-scheme: light;
+  --bg: #0b0d12;
+  --panel: #111522;
+  --fg: #eef2ff;
+  --muted: #a9b0c3;
+  --border: #22283a;
+  --accent: #7c3aed;
+  --danger: #ef4444;
+  --ok: #22c55e;
+  --warning: #f59e0b;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--fg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
